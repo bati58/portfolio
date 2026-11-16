@@ -108,7 +108,7 @@ export const projects: PortfolioProject[] = [
     kind: "software",
     description: "Role-based pharmacy management system for digitizing multi-branch inventory, sales, transfers, and staff operations.",
     technologies: ["PHP 8+", "MySQL", "JavaScript", "Chart.js", "PHPMailer"],
-    cover: "/pharmaflow/dashboard.png",
+    cover: "/pharmaflow/login.png",
     gallery: [
       { src: "/pharmaflow/dashboard.png", alt: "PharmaFlow pharmacy management dashboard", caption: "Operations dashboard with branch, inventory, sales, revenue, analytics, and critical stock metrics." },
       { src: "/pharmaflow/login.png", alt: "PharmaFlow staff sign-in screen", caption: "Secure staff sign-in experience for authorized pharmacy access." },
