@@ -27,8 +27,8 @@ export const projects: PortfolioProject[] = [
       { src: "/youtube/youtube2.png", alt: "YouTube Clone secondary screen", caption: "Adding videos and thumbnails via YouTube link or local upload." },
     ],
     bullets: ["Responsive layout matching YouTube's design.", "Search and category filtering system."],
-    live: "https://bati58.github.io/youtube.com-clone/",
-    github: "https://github.com/bati58/youtube.com-clone",
+    live: "https://bati58.github.io/youtube-clone/",
+    github: "https://github.com/bati58/youtube-clone",
   },
   {
     slug: "fenet",
