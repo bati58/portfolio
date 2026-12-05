@@ -18,6 +18,7 @@ html {
 }
 body {
   margin:0;
+  padding-top:77px;
   background:var(--bg);
   color:var(--text);
   font-family:Manrope,Arial,sans-serif;
@@ -82,9 +83,10 @@ button,input,textarea {
   scroll-margin-top:76px
 }
 .navbar {
-  position:sticky;
-  top:0;
+  position:fixed;
+  inset:0 0 auto;
   z-index:20;
+  height:77px;
   background:color-mix(in srgb,var(--bg) 88%,transparent);
   backdrop-filter:blur(16px);
   border-bottom:1px solid var(--line)
@@ -93,6 +95,7 @@ button,input,textarea {
   width:min(var(--max),calc(100% - 48px));
   margin:auto;
   height:76px;
+  min-height:76px;
   display:flex;
   align-items:center;
   justify-content:space-between
@@ -953,7 +956,7 @@ button,input,textarea {
   .nav-links {
     position:absolute;
     display:none;
-    top:76px;
+    top:100%;
     left:16px;
     right:16px;
     padding:15px;
@@ -993,7 +996,7 @@ button,input,textarea {
     padding:80px 0
   }
   .skills-grid {
-    grid-template-columns:repeat(2,1fr)
+    grid-template-columns:repeat(2,minmax(0,1fr))
   }
   .project-grid,.detail-gallery {
     grid-template-columns:1fr
@@ -1018,5 +1021,10 @@ button,input,textarea {
   *,*::before,*::after {
     scroll-behavior:auto!important;
     transition:none!important
+  }
+}
+@media (max-width:600px) {
+  .skills-grid {
+    grid-template-columns:1fr
   }
 }
