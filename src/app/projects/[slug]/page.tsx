@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
+import { ProjectGallery } from "@/components/ProjectGallery";
 import { projects } from "@/lib/projects";
 
 export function generateStaticParams() {
@@ -82,21 +82,7 @@ export default async function ProjectPage({
             )}
           </div>
         </div>
-        <div className="detail-gallery">
-          {project.gallery.map((image) => (
-            <figure key={image.src}>
-              <div className="detail-image">
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="(max-width: 800px) 100vw, 50vw"
-                />
-              </div>
-              <figcaption>{image.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
+        <ProjectGallery images={project.gallery} />
         <div className="detail-notes">
           <h2>What this explores</h2>
           <ul>
