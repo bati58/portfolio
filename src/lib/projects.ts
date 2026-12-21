@@ -108,11 +108,10 @@ export const projects: PortfolioProject[] = [
     kind: "software",
     description: "Role-based pharmacy management system for digitizing multi-branch inventory, sales, transfers, and staff operations.",
     technologies: ["PHP 8+", "MySQL", "JavaScript", "Chart.js", "PHPMailer"],
-    cover: "/pharmaflow/login.png",
+    cover: "/pharmaflow/dashboard.png",
     gallery: [
       { src: "/pharmaflow/dashboard.png", alt: "PharmaFlow pharmacy management dashboard", caption: "Operations dashboard with branch, inventory, sales, revenue, analytics, and critical stock metrics." },
       { src: "/pharmaflow/login.png", alt: "PharmaFlow staff sign-in screen", caption: "Secure staff sign-in experience for authorized pharmacy access." },
-      { src: "/pharmaflow/password-reset.png", alt: "PharmaFlow password recovery screen", caption: "Account recovery flow for sending a secure password reset link." },
       { src: "/pharmaflow/signin-success.png", alt: "PharmaFlow successful sign-in message", caption: "Clear success feedback after staff authentication." },
     ],
     bullets: ["Role-based access for pharmacy staff and managers.", "Multi-branch inventory management with stock transfers and low-stock alerts.", "Point-of-sale processing, sales history, reporting, and dashboard analytics.", "Email delivery for user invitations and account alerts with PHPMailer."],
