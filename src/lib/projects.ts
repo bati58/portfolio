@@ -31,20 +31,6 @@ export const projects: PortfolioProject[] = [
     github: "https://github.com/bati58/youtube-clone",
   },
   {
-    slug: "fenet",
-    title: "Fenet Cafe",
-    kind: "software",
-    description: "Ordering and reservation platform with admin tools for menu, inventory, and sales tracking.",
-    technologies: ["React", "Node.js", "Express", "MongoDB"],
-    cover: "/fenet/fenu.jpg",
-    gallery: [
-      { src: "/fenet/fenu.jpg", alt: "Fenet Cafe storefront", caption: "Menu browsing and reservation flow tuned for quick ordering." },
-      { src: "/fenet/fenet2.jpg", alt: "Fenet Cafe admin dashboard", caption: "A clean environment for ethical sourcing, waste reduction, and care." },
-    ],
-    bullets: ["Auth-protected admin dashboard for menu and stock.", "Customer-facing ordering and booking flows."],
-    github: "https://github.com/bati58/Fenet_Cafe-menu",
-  },
-  {
     slug: "finance",
     title: "Personal Finance Tracker",
     kind: "software",
@@ -73,20 +59,6 @@ export const projects: PortfolioProject[] = [
     bullets: ["Server API with Express and MongoDB.", "Frontend pulls trailers, genres, and pagination."],
     live: "https://moviehub-xpqp.onrender.com",
     github: "https://github.com/bati58/MovieHub",
-  },
-  {
-    slug: "smilecare",
-    title: "Smilecare Dental Clinic",
-    kind: "software",
-    description: "Clinic site with appointment submissions, responsive marketing pages, and CMS-friendly content blocks.",
-    technologies: ["React", "Vite", "Express", "MongoDB"],
-    cover: "/smilecare/smilecare.jpg",
-    gallery: [
-      { src: "/smilecare/smilecare.jpg", alt: "Smilecare homepage", caption: "Hero, service highlights, and a quick appointment CTA." },
-      { src: "/smilecare/smilecare2.jpg", alt: "Smilecare appointment form", caption: "Booking interface showing fields and confirmation state." },
-    ],
-    bullets: ["Fast React and Vite frontend.", "API endpoints for appointment handling."],
-    github: "https://github.com/bati58/smilecare_dental_clinic.git",
   },
   {
     slug: "ecommerce",
