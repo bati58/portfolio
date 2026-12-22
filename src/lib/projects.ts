@@ -94,10 +94,10 @@ export const projects: PortfolioProject[] = [
     kind: "software",
     description: "Full checkout flow with JWT auth, cart, and order history backed by a Node and Express API.",
     technologies: ["Node.js", "Express", "MongoDB", "TypeScript"],
-    cover: "/ecommerce/ecommerce.jpg",
+    cover: "/ecommerce/eshop-home.png",
     gallery: [
-      { src: "/ecommerce/ecommerce.jpg", alt: "E-commerce storefront", caption: "Product grid with filters, quick add-to-cart, and responsive cards." },
-      { src: "/ecommerce/ecommerce2.jpg", alt: "E-commerce checkout flow", caption: "Cart, payment, and order history screens for the buyer journey." },
+      { src: "/ecommerce/eshop-home.png", alt: "E-commerce storefront home page", caption: "Storefront with featured products, category browsing, and coupon offers." },
+      { src: "/ecommerce/eshop-deals.png", alt: "E-commerce deals and product bundles", caption: "Product deals and curated bundles with prices and shopping actions." },
     ],
     bullets: ["Secure authentication and profile dashboard.", "Catalog browsing, cart, and checkout pipeline."],
     github: "https://github.com/bati58/e-commerce.git",
