@@ -42,13 +42,17 @@ export default function Home() {
 </div>
 </div>
 <div className="hero-visual">
-<div className="hero-frame">
-<Image src="/profile.png" alt="Bati Jano" fill priority sizes="(max-width: 800px) 80vw, 38vw" />
-</div>
-<div className="hero-note">
-<span>Currently advancing</span>
-<strong>How ideas become useful interfaces.</strong>
-</div>
+  <div className="hero-frame">
+    <Image
+      src="/profile.png"
+      alt="Bati Jano"
+      width={768}
+      height={1035}
+      priority
+      quality={90}
+      sizes="(max-width: 800px) 140px, (max-width: 1080px) 27vw, 291px"
+    />
+  </div>
 </div>
 </ScrollReveal>
 </section>

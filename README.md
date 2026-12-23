@@ -280,17 +280,17 @@ Set `ADMIN_API_TOKEN` in your environment and send requests with:
 Authorization: Bearer <ADMIN_API_TOKEN>
 ```
 
-## Preserved Content
+## Portfolio Assets
 
-The following assets and references from the original site were preserved:
+The homepage uses these files from `public/`.
 
-- `public/profile.jpg`
+- `public/profile.png`
 - `public/logo.png`
 - `public/favicon.ico`
 - `public/resume.pdf`
-- All project screenshots in `public/`
-- All original project and design outbound links
-- Existing social profile links
+- `public/icons/` for skill icons
+
+Project covers, gallery screenshots, and outbound links are listed in `src/lib/projects.ts`. Screenshot paths are relative to `public/`.
 
 ## Legacy Backup
 
