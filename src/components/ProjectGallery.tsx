@@ -3,12 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { X, ZoomIn } from "lucide-react";
-
-type GalleryImage = {
-  src: string;
-  alt: string;
-  caption: string;
-};
+import type { GalleryImage } from "@/lib/projects";
 
 export function ProjectGallery({ images }: { images: GalleryImage[] }) {
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
@@ -40,6 +35,7 @@ export function ProjectGallery({ images }: { images: GalleryImage[] }) {
                 src={image.src}
                 alt=""
                 fill
+                style={{ objectPosition: image.objectPosition }}
                 sizes="(max-width: 800px) 100vw, 50vw"
               />
               <span className="detail-image-zoom" aria-hidden="true">

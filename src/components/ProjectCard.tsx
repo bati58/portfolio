@@ -5,6 +5,7 @@ import type { PortfolioProject } from "@/lib/projects";
 
 export function ProjectCard({ project }: { project: PortfolioProject }) {
   const projectUrl = `/projects/${project.slug}`;
+  const coverImage = project.gallery.find((image) => image.src === project.cover);
 
   return (
     <article className="project-card">
@@ -17,6 +18,7 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
           src={project.cover}
           alt=""
           fill
+          style={{ objectPosition: coverImage?.objectPosition }}
           sizes="(max-width: 800px) 100vw, 50vw"
         />
       </Link>

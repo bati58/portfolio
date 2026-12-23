@@ -1,5 +1,12 @@
 export type ProjectKind = "software" | "design";
 
+export type GalleryImage = {
+  src: string;
+  alt: string;
+  caption: string;
+  objectPosition?: string;
+};
+
 export type PortfolioProject = {
   slug: string;
   title: string;
@@ -7,7 +14,7 @@ export type PortfolioProject = {
   description: string;
   technologies: string[];
   cover: string;
-  gallery: { src: string; alt: string; caption: string }[];
+  gallery: GalleryImage[];
   bullets: string[];
   github?: string;
   live?: string;
@@ -49,14 +56,15 @@ export const projects: PortfolioProject[] = [
     slug: "moviehub",
     title: "MovieHub",
     kind: "software",
-    description: "Movie discovery with TMDB integration, filters, watchlists, and trailers.",
-    technologies: ["Node.js", "Express", "MongoDB", "TMDB API"],
+    description: "A movie discovery app for browsing trending films, watching trailers, and finding where to stream each title.",
+    technologies: ["JavaScript", "Node.js", "Express", "PostgreSQL", "TMDB API"],
     cover: "/moviehub/moviehub.jpg",
     gallery: [
-      { src: "/moviehub/moviehub.jpg", alt: "MovieHub discovery page", caption: "Genre filters, hero cards, and trailer-ready movie details." },
-      { src: "/moviehub/moviehub2.jpg", alt: "MovieHub watchlist", caption: "Saved titles and detail views with trailers and metadata." },
+      { src: "/moviehub/moviehub.jpg", alt: "MovieHub homepage featuring Spider-Man: Across the Spider-Verse", caption: "Featured films rotate through short previews, with controls to watch the trailer or save a film.", objectPosition: "left top" },
+      { src: "/moviehub/moviehub2.jpg", alt: "MovieHub trending and top-rated movie posters", caption: "Movie cards show ratings, release years, and genres, with a bookmark button for the watchlist." },
+      { src: "/moviehub/moviehub3.jpg", alt: "MovieHub sign-in dialog", caption: "Returning viewers can sign in or reset their password. New viewers can create an account." },
     ],
-    bullets: ["Server API with Express and MongoDB.", "Frontend pulls trailers, genres, and pagination."],
+    bullets: ["Search by title, cast, or director and filter by genre and release year.", "Personal watchlists and viewing history stored in PostgreSQL.", "TMDB integration for trailers and streaming providers.", "Admin dashboard for managing the catalog, featured films, and user accounts."],
     live: "https://moviehub-xpqp.onrender.com",
     github: "https://github.com/bati58/MovieHub",
   },
