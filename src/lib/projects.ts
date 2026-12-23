@@ -5,6 +5,7 @@ export type GalleryImage = {
   alt: string;
   caption: string;
   objectPosition?: string;
+  aspectRatio?: string;
 };
 
 export type PortfolioProject = {
@@ -41,16 +42,16 @@ export const projects: PortfolioProject[] = [
     slug: "finance",
     title: "Personal Finance Tracker",
     kind: "software",
-    description: "Income and expense tracking with JWT auth and charts powered by MongoDB and Node.",
-    technologies: ["React", "Vite", "Node.js", "Express", "MongoDB"],
-    cover: "/finance/finance.jpg",
+    description: "Folio tracks income and expenses in Ethiopian birr (ETB) and compares weekly spending against a budget.",
+    technologies: ["React", "Vite", "Node.js", "Express", "PostgreSQL"],
+    cover: "/finance/overview.png",
     gallery: [
-      { src: "/finance/finance.jpg", alt: "Finance tracker dashboard", caption: "Overview of balances, recent transactions, and high-level KPIs." },
-      { src: "/finance/finance2.jpg", alt: "Finance tracker reports", caption: "Charts and summaries for monthly trends and category breakdowns." },
+      { src: "/finance/overview.png", alt: "Folio dashboard with a cash flow chart and weekly budget", caption: "Compare income and expenses over eight weeks and review spending by category.", objectPosition: "30% top", aspectRatio: "16 / 9" },
+      { src: "/finance/sign-in.png", alt: "Folio sign-in form beside an illustrated mountain landscape", caption: "Sign in with an email and password, recover access, or create a new account.", aspectRatio: "16 / 9" },
     ],
-    bullets: ["Secure REST API with protected routes.", "Reports and summaries for monthly trends."],
+    bullets: ["Secure REST API with protected routes.", "Weekly budget tracking and transaction exports to CSV."],
     live: "https://personal-finance-tracker-virid-nine.vercel.app/",
-    github: "https://github.com/bati58/Personal-Finance-Tracker",
+    github: "https://github.com/bati58/personal-finance-tracker",
   },
   {
     slug: "moviehub",

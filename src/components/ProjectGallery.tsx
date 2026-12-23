@@ -28,6 +28,7 @@ export function ProjectGallery({ images }: { images: GalleryImage[] }) {
             <button
               type="button"
               className="detail-image"
+              style={image.aspectRatio ? { aspectRatio: image.aspectRatio, height: "auto" } : undefined}
               onClick={() => setSelectedImage(image)}
               aria-label={`View full-size image: ${image.alt}`}
             >
