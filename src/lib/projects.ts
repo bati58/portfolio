@@ -74,7 +74,7 @@ export const projects: PortfolioProject[] = [
     title: "E-commerce",
     kind: "software",
     description: "Full checkout flow with JWT auth, cart, and order history backed by a Node and Express API.",
-    technologies: ["Node.js", "Express", "MongoDB", "TypeScript"],
+    technologies: ["Node.js", "Express", "PostgreSQL", "TypeScript"],
     cover: "/ecommerce/eshop-home.png",
     gallery: [
       { src: "/ecommerce/eshop-home.png", alt: "E-commerce storefront home page", caption: "Storefront with featured products, category browsing, and coupon offers." },
