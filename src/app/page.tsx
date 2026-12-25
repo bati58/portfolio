@@ -64,7 +64,7 @@ export default function Home() {
 </div>
 <div>
 <p className="lead">I am a full-stack developer and UI/UX designer who continues to advance my skills by turning ideas into clean, practical, and user-focused digital products.</p>
-<p>I am strengthening my expertise through personal and academic projects with JavaScript, React, Node.js,PostgreSQL and MongoDB. I’m eager to contribute to teams that value continuous growth, technical quality, and user-centered design.</p>
+<p>I am strengthening my expertise through personal and academic projects with JavaScript, React, Node.js, PostgreSQL and MongoDB. I’m eager to contribute to teams that value continuous growth, technical quality, and user-centered design.</p>
 <div className="mini-cards">
 <div>
 <strong>Frontend development</strong>
