@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { archiveProjects, featuredProjects, projects } from "./projects";
 
 describe("Portfolio content", () => {
-  it("preserves the eight original project URLs", () => {
+  it("includes all project URLs in the archive", () => {
     expect(archiveProjects.map((p) => p.slug).sort()).toEqual([
       "ecommerce",
       "finance",
@@ -13,6 +13,7 @@ describe("Portfolio content", () => {
       "selam-beauty",
       "smile-speciality",
       "usms",
+      "yourstech-coffee-shop",
       "youtube",
     ]);
   });

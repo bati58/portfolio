@@ -41,7 +41,7 @@ export default async function ProjectPage({ params }: Props) {
         <p className="kicker">
           {design
             ? "UI/UX concept"
-            : project.slug === "youtube"
+            : project.frontendOnly
               ? "Frontend development"
               : "Full-stack development"}
         </p>

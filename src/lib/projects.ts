@@ -12,6 +12,7 @@ export type PortfolioProject = {
   slug: string;
   title: string;
   kind: ProjectKind;
+  frontendOnly?: boolean;
   description: string;
   technologies: string[];
   cover: string;
@@ -27,6 +28,7 @@ export const projects: PortfolioProject[] = [
     slug: "youtube",
     title: "YouTube Clone",
     kind: "software",
+    frontendOnly: true,
     description:
       "A responsive recreation of the YouTube interface with video search, category filters and a player view.",
     technologies: ["HTML", "CSS", "JavaScript"],
@@ -85,6 +87,55 @@ export const projects: PortfolioProject[] = [
     // Unavailable publicly (404). Restore after confirming access.
     // live: "https://personal-finance-tracker-virid-nine.vercel.app/",
     github: "https://github.com/bati58/personal-finance-tracker",
+  },
+  {
+    slug: "yourstech-coffee-shop",
+    title: "YoursTech Coffee Shop",
+    kind: "software",
+    frontendOnly: true,
+    description:
+      "Browse eight specialty coffees, compare prices in Ethiopian birr, and try a demo checkout with a cart that remembers your selections.",
+    technologies: [
+      "React",
+      "Tailwind CSS",
+      "Vite",
+      "React Router",
+      "Context API",
+    ],
+    cover: "/yourstech-coffee-shop/home.webp",
+    gallery: [
+      {
+        src: "/yourstech-coffee-shop/home.webp",
+        alt: "YoursTech Coffee Shop homepage with a splash of coffee above a white cup",
+        caption:
+          "The homepage introduces the shop and links directly to the drinks menu.",
+      },
+      {
+        src: "/yourstech-coffee-shop/menu.webp",
+        alt: "Coffee menu with category filters, a search box and four drink cards",
+        caption:
+          "Filter by coffee type, search for a drink or sort the menu by name or price.",
+      },
+      {
+        src: "/yourstech-coffee-shop/cappuccino.webp",
+        alt: "Cappuccino details with a quantity selector and a price of 180 birr",
+        caption:
+          "Changing the quantity updates the total before the drink goes into the cart.",
+      },
+      {
+        src: "/yourstech-coffee-shop/cart.webp",
+        alt: "Shopping cart with one cappuccino and an order summary",
+        caption:
+          "Review the order, adjust quantities or return to the menu before checkout.",
+      },
+    ],
+    bullets: [
+      "Search matches drink names, descriptions and categories. For example, searching for “foam” finds both cappuccino and mocha.",
+      "React Context keeps the cart and order total in sync. The browser saves only product IDs and quantities, then looks up current prices when the cart reloads.",
+      "Signed-in visitors can place a simulated order and review their order history in the same browser. The demo collects no payments.",
+    ],
+    live: "https://yourstech-coffee-shop.vercel.app/",
+    github: "https://github.com/bati58/yourstech-coffee-shop",
   },
   {
     slug: "moviehub",
@@ -345,7 +396,7 @@ export const designProjects = projects.filter(
   (project) => project.kind === "design",
 );
 
-const featured = ["finance", "moviehub", "pharmaflow"];
+const featured = ["finance", "yourstech-coffee-shop", "moviehub", "pharmaflow"];
 export const featuredProjects = featured.map((slug) => {
   const project = projects.find((item) => item.slug === slug);
   if (!project) throw new Error("Missing featured project " + slug);
