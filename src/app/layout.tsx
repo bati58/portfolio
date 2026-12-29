@@ -1,30 +1,63 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
+
+const site =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://bati-portfolio.vercel.app";
+const title = "Bati Jano — Full-stack developer & UI/UX designer";
+const description =
+  "Explore Bati Jano’s full-stack projects and UI/UX case studies, from a personal finance tracker in Ethiopian birr to mobile booking experiences.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: {
-    default: "Bati Jano — Full-stack developer & UI/UX designer",
-    template: "%s | Bati Jano",
-  },
-  description:
-    "Bati Jano is a Computer Science and Engineering student, full-stack developer, and UI/UX designer continuously advancing his skills through practical projects.",
+  metadataBase: new URL(site),
+  title: { default: title, template: "%s | Bati Jano" },
+  description,
+  authors: [{ name: "Bati Jano" }],
+  icons: { icon: "/favicon.ico" },
   openGraph: {
-    title: "Bati Jano — Full-stack developer & UI/UX designer",
-    description:
-      "Practical full-stack projects and thoughtful user-centered design.",
+    title,
+    description,
     type: "website",
+    images: [
+      {
+        url: "/finance/overview.png",
+        alt: "Folio, a finance tracker by Bati Jano",
+      },
+    ],
   },
 };
 
+const themeInit =
+  "try{if(localStorage.getItem('theme')==='light') document.documentElement.classList.add('light')}catch{}";
+
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <link
+          rel="preload"
+          href="/fonts/instrument-400.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/instrument-600.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>
-        <Navbar />
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <div aria-hidden="true" className="atmosphere" />
         {children}
       </body>
     </html>

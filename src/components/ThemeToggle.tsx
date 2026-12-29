@@ -5,28 +5,32 @@ import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
   const [light, setLight] = useState(false);
-
   useEffect(() => {
-    const stored = localStorage.getItem("theme");
-    const isLight = stored === "light";
-    setLight(isLight);
-    document.documentElement.classList.toggle("light", isLight);
+    const update = () =>
+      setLight(document.documentElement.classList.contains("light"));
+    update();
+    window.addEventListener("themechange", update);
+    return () => window.removeEventListener("themechange", update);
   }, []);
-
-  function toggle() {
-    const next = !light;
-    setLight(next);
-    document.documentElement.classList.toggle("light", next);
-    localStorage.setItem("theme", next ? "light" : "dark");
-  }
-
+  const label = light ? "Switch to dark theme" : "Switch to light theme";
   return (
     <button
-      className="icon-button"
-      onClick={toggle}
-      aria-label={light ? "Switch to dark theme" : "Switch to light theme"}
+      className="icon-button theme"
+      type="button"
+      title={label}
+      aria-label={label}
+      onClick={() => {
+        const next = document.documentElement.classList.toggle("light");
+        window.dispatchEvent(new Event("themechange"));
+        try {
+          localStorage.setItem("theme", next ? "light" : "dark");
+        } catch {
+          /* Storage is optional in private browsing. */
+        }
+      }}
     >
-      {light ? <Moon size={18} /> : <Sun size={18} />}
+      <Sun className="sun" size={19} />
+      <Moon className="moon" size={19} />
     </button>
   );
 }

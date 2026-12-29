@@ -2,6 +2,8 @@
 
 import type { FormEvent } from "react";
 import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { email } from "@/lib/profile";
 
 type FormState = {
   status: "idle" | "loading" | "success" | "error";
@@ -10,7 +12,7 @@ type FormState = {
 type FieldName = "name" | "email" | "subject" | "message";
 type FieldErrors = Partial<Record<FieldName, string>>;
 
-export function ContactForm() {
+export function ContactForm({ directEmail }: { directEmail: boolean }) {
   const [state, setState] = useState<FormState>({ status: "idle" });
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
@@ -20,6 +22,26 @@ export function ContactForm() {
 
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
+    if (directEmail) {
+      const body =
+        String(data.message) + "\n\n" + data.name + "\n" + data.email;
+      const url =
+        "mailto:" +
+        email +
+        "?subject=" +
+        encodeURIComponent(String(data.subject)) +
+        "&body=" +
+        encodeURIComponent(body);
+      window.location.href = url;
+      setState({
+        status: "idle",
+        message:
+          "Send the draft in your email app. If it didn’t open, email " +
+          email +
+          " directly.",
+      });
+      return;
+    }
     setState({ status: "loading" });
     setFieldErrors({});
 
@@ -29,20 +51,22 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         if (result.fields) setFieldErrors(result.fields as FieldErrors);
         throw new Error(
-          result.error ?? "Please review the fields marked below.",
+          response.status === 503
+            ? "The contact form is temporarily unavailable. Please email " +
+              email +
+              "."
+            : (result.error ?? "Please review the fields marked below."),
         );
       }
 
       setState({
         status: "success",
-        message:
-          result.message ??
-          "Your message was saved successfully. Thank you.",
+        message: "Thanks for reaching out. Your message has been received.",
       });
       form.reset();
     } catch (error) {
@@ -64,13 +88,24 @@ export function ContactForm() {
     );
 
   return (
-    <form className="contact-form" onSubmit={submit} noValidate>
+    <form
+      className="contact-form"
+      onSubmit={submit}
+      method="post"
+      action="/api/contact"
+    >
       <div className="honeypot" aria-hidden="true">
         <label>
           Website
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
+      {directEmail && (
+        <p className="form-note">
+          This form opens your email app with a draft for you to review and
+          send.
+        </p>
+      )}
       <div className="form-grid">
         <label>
           Name
@@ -128,15 +163,21 @@ export function ContactForm() {
         />
         {fieldError("message")}
       </label>
-      <button className="button button-primary" disabled={state.status === "loading"}>
-        {state.status === "loading" ? "Saving message..." : "Send message"}
+      <button
+        className="button button-primary"
+        disabled={state.status === "loading"}
+      >
+        <ArrowUpRight size={17} />{" "}
+        {state.status === "loading"
+          ? "Sending…"
+          : directEmail
+            ? "Open email draft"
+            : "Send message"}
       </button>
       {state.message && (
         <p
           className={
-            state.status === "error"
-              ? "form-feedback error"
-              : "form-feedback"
+            state.status === "error" ? "form-feedback error" : "form-feedback"
           }
           role="status"
         >
