@@ -137,13 +137,13 @@ export default function Home() {
           <CopyAddress />
           <ContactForm directEmail={!process.env.DATABASE_URL} />
         </section>
-        <footer>
-          <span>© {new Date().getFullYear()} Bati Jano</span>
-          <a href="#home">
-            Back to top <ArrowUp size={15} />
-          </a>
-        </footer>
       </main>
+      <footer>
+        <span>© {new Date().getFullYear()} Bati Jano</span>
+        <a href="#home">
+          Back to top <ArrowUp size={15} />
+        </a>
+      </footer>
     </div>
   );
 }
