@@ -1,54 +1,55 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Github, Figma } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ProjectGallery } from "@/components/ProjectGallery";
-import { projects } from "@/lib/projects";
+import { Tags } from "@/components/ProjectCard";
+import { WorkHeader } from "@/components/WorkHeader";
+import { archiveProjects, projects } from "@/lib/projects";
+
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find(({ slug: projectSlug }) => projectSlug === slug);
-  return project ? { title: project.title, description: project.description } : {};
+  const project = projects.find((item) => item.slug === slug);
+  if (!project) return {};
+  const { title, description, cover } = project;
+  return {
+    title,
+    description,
+    alternates: { canonical: "/projects/" + slug },
+    openGraph: { title, description, images: [cover], type: "article" },
+  };
 }
 
-export default async function ProjectPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
-  const project = projects.find(({ slug: projectSlug }) => projectSlug === slug);
-  if (!project) notFound();
+  const index = archiveProjects.findIndex((item) => item.slug === slug);
+  if (index < 0) notFound();
+  const project = archiveProjects[index];
+  const next = archiveProjects[(index + 1) % archiveProjects.length];
+  const design = project.kind === "design";
 
   return (
-    <main className="detail-page">
-      <div className="container">
-        <Link
-          className="back-link"
-          href={project.kind === "design" ? "/#designs" : "/#projects"}
-        >
-          <ArrowLeft size={16} /> Back to work
-        </Link>
-        <div className="detail-header">
-          <p className="eyebrow">
-            {project.kind === "design" ? "UI/UX CASE STUDY" : "SOFTWARE PROJECT"}
-          </p>
-          <h1>{project.title}</h1>
-          <p className="detail-intro">{project.description}</p>
-          <div className="tag-row">
-            {project.technologies.map((technology) => (
-              <span key={technology}>{technology}</span>
-            ))}
-          </div>
-          <div className="button-row">
+    <div className="work-shell">
+      <WorkHeader destination="/projects" label="All projects" />
+      <main className="detail" id="main">
+        <p className="kicker">
+          {design
+            ? "UI/UX concept"
+            : project.slug === "youtube"
+              ? "Frontend development"
+              : "Full-stack development"}
+        </p>
+        <h1>{project.title}</h1>
+        <p className="detail-intro">{project.description}</p>
+        <Tags items={project.technologies} />
+        {(project.live || project.figma || project.github) && (
+          <div className="links">
             {project.live && (
               <a
                 className="button button-primary"
@@ -56,48 +57,55 @@ export default async function ProjectPage({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {project.kind === "design" ? "Open prototype" : "View live site"}{" "}
+                {design ? "Try prototype" : "View live site"}{" "}
                 <ArrowUpRight size={16} />
               </a>
             )}
             {project.figma && (
               <a
-                className="button button-ghost"
+                className="button"
                 href={project.figma}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                View Figma file <ArrowUpRight size={16} />
+                <Figma size={16} /> Figma file
               </a>
             )}
             {project.github && (
               <a
-                className="button button-ghost"
+                className="button"
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                GitHub <ArrowUpRight size={16} />
+                <Github size={16} /> GitHub
               </a>
             )}
           </div>
-        </div>
-        <ProjectGallery images={project.gallery} />
-        <div className="detail-notes">
-          <h2>What this explores</h2>
+        )}
+        <ProjectGallery
+          images={project.gallery}
+          mobile={slug === "selam-beauty"}
+        />
+        <section className="notes">
+          <h2>{design ? "Design decisions" : "How it works"}</h2>
           <ul>
-            {project.bullets.map((bullet) => (
-              <li key={bullet}>{bullet}</li>
+            {project.bullets.map((item) => (
+              <li key={item}>{item}</li>
             ))}
           </ul>
-          {project.kind === "design" && (
-            <p className="notice">
-              This is a UI/UX design concept and Figma prototype, not a
-              deployed full-stack application.
-            </p>
-          )}
-        </div>
-      </div>
-    </main>
+        </section>
+        <footer className="case-footer">
+          <Link href={design ? "/#designs" : "/#projects"}>Back to work</Link>
+          <Link className="next-case" href={"/projects/" + next.slug}>
+            <span>
+              <small>Next project</small>
+              {next.title}
+            </span>
+            <ArrowRight size={21} />
+          </Link>
+        </footer>
+      </main>
+    </div>
   );
 }
