@@ -6,6 +6,7 @@ import { archiveProjects, featuredProjects, projects } from "./projects";
 describe("Portfolio content", () => {
   it("includes all project URLs in the archive", () => {
     expect(archiveProjects.map((p) => p.slug).sort()).toEqual([
+      "brana-leather",
       "ecommerce",
       "finance",
       "moviehub",

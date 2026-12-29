@@ -138,6 +138,47 @@ export const projects: PortfolioProject[] = [
     github: "https://github.com/bati58/yourstech-coffee-shop",
   },
   {
+    slug: "brana-leather",
+    title: "Brana Leather",
+    kind: "software",
+    description:
+      "Shop for handcrafted Ethiopian leather shoes, bags and accessories. Check availability by size and color, then order online or via WhatsApp.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "React", "Zustand"],
+    cover: "/brana-leather/home.webp",
+    gallery: [
+      {
+        src: "/brana-leather/home.webp",
+        alt: "Brana Leather homepage featuring a brown leather shoulder bag by the water",
+        caption:
+          "The homepage carousel links to the collection and the story behind Brana Leather.",
+      },
+      {
+        src: "/brana-leather/featured.webp",
+        alt: "Featured collection with two pairs of dress shoes, a tote and a duffle bag",
+        caption:
+          "Compare bestsellers with prices shown in Ethiopian birr and US dollars.",
+      },
+      {
+        src: "/brana-leather/shop.webp",
+        alt: "Shop grid with a tote, gift set and wallet beside the product filters",
+        caption:
+          "Narrow the collection by department, price, material, size or color.",
+      },
+      {
+        src: "/brana-leather/derby.webp",
+        alt: "Derby Brogue Shoes in brown with size 40 selected and size 42 sold out",
+        caption:
+          "Check stock for a specific size and color before adding the shoes to the cart or ordering via WhatsApp.",
+      },
+    ],
+    bullets: [
+      "Choosing a color updates the available sizes. The product page flags low stock and disables sold-out sizes.",
+      "Zustand saves the cart between visits and tracks quantities separately for each size and color.",
+      "A Next.js API route creates a pending order and prepares a confirmation email with the items, total and choice of home delivery or pickup in Bishoftu.",
+    ],
+    github: "https://github.com/bati58/brana-leather",
+  },
+  {
     slug: "moviehub",
     title: "MovieHub",
     kind: "software",
@@ -396,7 +437,13 @@ export const designProjects = projects.filter(
   (project) => project.kind === "design",
 );
 
-const featured = ["finance", "yourstech-coffee-shop", "moviehub", "pharmaflow"];
+const featured = [
+  "finance",
+  "yourstech-coffee-shop",
+  "brana-leather",
+  "moviehub",
+  "pharmaflow",
+];
 export const featuredProjects = featured.map((slug) => {
   const project = projects.find((item) => item.slug === slug);
   if (!project) throw new Error("Missing featured project " + slug);
