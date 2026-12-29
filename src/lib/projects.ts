@@ -127,7 +127,6 @@ export const projects: PortfolioProject[] = [
       "TMDB integration for trailers and streaming providers.",
       "Admin dashboard for managing the catalog, featured films, and user accounts.",
     ],
-    live: "https://moviehub-xpqp.onrender.com",
     github: "https://github.com/bati58/MovieHub",
   },
   {
