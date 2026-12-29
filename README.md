@@ -1,4 +1,4 @@
-# Bati Jano | Developer portfolio
+# Bati Jano 
 
 The portfolio runs on Next.js App Router, React, TypeScript, Lucide, and CSS. Instrument Sans is served locally. Original screenshots, social links, portrait, and résumé are included. The eight project slugs from the previous site are unchanged.
 
