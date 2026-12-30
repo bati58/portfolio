@@ -247,8 +247,7 @@ export const projects: PortfolioProject[] = [
       "JWT authentication protects the profile and order history.",
       "Catalog browsing, cart, and checkout pipeline.",
     ],
-    // Unavailable publicly (404). Restore after confirming access.
-    // github: "https://github.com/bati58/e-commerce",
+    github: "https://github.com/bati58/e-commerce",
   },
   {
     slug: "pharmaflow",
@@ -283,8 +282,7 @@ export const projects: PortfolioProject[] = [
       "Point-of-sale processing, sales history, reporting, and dashboard analytics.",
       "Email delivery for user invitations and account alerts with PHPMailer.",
     ],
-    // Unavailable publicly (404). Restore after confirming access.
-    // github: "https://github.com/bati58/pharmacy-management-system",
+    github: "https://github.com/bati58/pharmacy-management-system",
   },
   {
     slug: "usms",
@@ -321,8 +319,7 @@ export const projects: PortfolioProject[] = [
       "Fixed asset tracking, stock taking, reconciliation, gate verification, and audit logging.",
       "Modern React frontend with secure Express API, JWT auth, and PostgreSQL-backed data integrity.",
     ],
-    // Unavailable publicly (404). Restore after confirming access.
-    // github: "https://github.com/bati58/USMS",
+    github: "https://github.com/bati58/USMS",
   },
   {
     slug: "selam-beauty",
