@@ -1222,6 +1222,10 @@ footer {
 .stage.phone img {
   padding: 19px;
 }
+.stage[data-portrait="true"] {
+  height: min(65svh, 624px);
+  aspect-ratio: auto;
+}
 .stage > span {
   position: absolute;
   right: 14px;

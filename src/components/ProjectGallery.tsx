@@ -61,6 +61,8 @@ export function ProjectGallery({
       <button
         type="button"
         className={"stage" + (mobile ? " phone" : "")}
+        style={{ aspectRatio: image.aspectRatio }}
+        data-portrait={image.portrait}
         aria-label={"Enlarge " + image.alt}
         onClick={() => dialog.current?.showModal()}
       >
@@ -68,7 +70,9 @@ export function ProjectGallery({
           src={image.src}
           alt={image.alt}
           fill
-          sizes={mobile ? "360px" : "(max-width: 980px) 100vw, 940px"}
+          sizes={
+            mobile || image.portrait ? "360px" : "(max-width: 980px) 100vw, 940px"
+          }
           priority={index === 0}
           style={{
             objectFit: mobile || !tall ? "contain" : "cover",

@@ -6,6 +6,7 @@ export type GalleryImage = {
   caption: string;
   objectPosition?: string;
   aspectRatio?: string;
+  portrait?: boolean;
 };
 
 export type PortfolioProject = {
@@ -32,19 +33,35 @@ export const projects: PortfolioProject[] = [
     description:
       "A responsive recreation of the YouTube interface with video search, category filters and a player view.",
     technologies: ["HTML", "CSS", "JavaScript"],
-    cover: "/youtube/youtube.jpg",
+    cover: "/youtube/desktop-home.png",
     gallery: [
       {
-        src: "/youtube/youtube.jpg",
-        alt: "YouTube Clone home screen",
+        src: "/youtube/desktop-home.png",
+        alt: "Desktop home feed with a sidebar, topic filters and a three-column video grid",
         caption:
-          "Channel-style grid with hover states, category chips, and quick play layout.",
+          "Browse videos by topic and find Shorts below the first two rows.",
+        aspectRatio: "3 / 2",
       },
       {
-        src: "/youtube/youtube2.png",
-        alt: "YouTube Clone secondary screen",
+        src: "/youtube/desktop-watch.png",
+        alt: "Desktop watch page in dark mode with a video player and an Up next sidebar",
         caption:
-          "Adding videos and thumbnails via YouTube link or local upload.",
+          "The desktop player keeps recommendations beside the video and comments below it.",
+        aspectRatio: "3 / 2",
+      },
+      {
+        src: "/youtube/mobile-home.png",
+        alt: "Mobile home feed with topic filters, stacked videos and a bottom navigation bar",
+        caption:
+          "On phones, the feed switches to one column with navigation at the bottom.",
+        portrait: true,
+      },
+      {
+        src: "/youtube/mobile-watch.png",
+        alt: "Mobile watch page in dark mode with video controls, comments and a suggested video",
+        caption:
+          "The mobile watch page groups actions and comments beneath the player, followed by suggested videos.",
+        portrait: true,
       },
     ],
     bullets: [
