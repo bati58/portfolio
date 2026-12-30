@@ -1,4 +1,10 @@
-import { ArrowUp, ArrowUpRight, Download, GraduationCap } from "lucide-react";
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Award,
+  Download,
+  GraduationCap,
+} from "lucide-react";
 import Link from "next/link";
 import { Identity } from "@/components/Identity";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -6,7 +12,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { CopyAddress } from "@/components/CopyAddress";
 import { ProjectCard } from "@/components/ProjectCard";
 import { designProjects, projects, featuredProjects } from "@/lib/projects";
-import { skills } from "@/lib/profile";
+import { certificates, skills } from "@/lib/profile";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -126,6 +132,25 @@ export default function Home() {
           >
             <Download size={16} /> Download résumé <span>PDF</span>
           </a>
+        </section>
+
+        <section id="certificates">
+          <Heading>Certificates</Heading>
+          <ul className="certificates">
+            {certificates.map(({ title, issuer, credentialId, url }) => (
+              <li key={url}>
+                <a href={url} target="_blank" rel="noopener noreferrer">
+                  <Award size={23} aria-hidden />
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{issuer}</p>
+                    {credentialId && <small>Credential ID {credentialId}</small>}
+                  </div>
+                  <ArrowUpRight size={19} aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="contact">
